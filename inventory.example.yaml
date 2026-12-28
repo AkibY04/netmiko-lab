@@ -1,0 +1,24 @@
+defaults:
+  device_type: cisco_ios
+  username: admin
+  password: <YOUR_SSH_PASSWORD>
+  secret: <YOUR_ENABLE_SECRET>
+
+devices:
+  R1:
+    host: 10.10.255.1
+  R2:
+    host: 10.10.255.2
+  DSW1:
+    host: 10.10.255.3
+  DSW2:
+    host: 10.10.255.4
+  ASW1:
+    host: 10.10.99.4
+
+monitoring:
+  syslog_server: 192.168.186.131
+  snmp_group: LAB_GROUP
+  snmp_user: netops_snmp
+  snmp_auth_pass: <YOUR_SNMP_AUTH_PASS>
+  snmp_priv_pass: <YOUR_SNMP_PRIV_PASS>

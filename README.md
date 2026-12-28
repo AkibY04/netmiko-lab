@@ -1,6 +1,6 @@
 # Cisco Lab Network Automation
 
-Python and Netmiko scripts for backing up configs, verifying interface and OSPF states, and setting up Syslog and SNMPv3 across a 5-device Cisco lab
+Python and Netmiko scripts to automate config backups, health checks, and Syslog/SNMPv3 deployment across a 5-node Cisco Modeling Labs (CML) topology
 
 ## Topology
 
@@ -21,33 +21,4 @@ Python and Netmiko scripts for backing up configs, verifying interface and OSPF 
 - **`validate_lab.py`** — Checks interface `up/up` states, `FULL` OSPF neighbors, and active VLANs across all devices
 - **`push_monitoring.py`** — Pushes Syslog and SNMPv3 configs from `inventory.yaml` (`authPriv` on routers, `authNoPriv` on switches since the L2 image doesn't support SNMP encryption)
 
-## Setup & Usage
-
-1. **Install dependencies:**
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-
-2. **Configure your inventory:**
-   ```bash
-   cp inventory.example.yaml inventory.yaml
-   ```
-   Fill in your device IPs and credentials in `inventory.yaml` (ignored by Git).
-
-3. **Run the scripts:**
-   ```bash
-   python push_monitoring.py
-   python validate_lab.py
-   python backup_lab.py
-   ```
-
-4. **Test SNMPv3 polling:**
-   ```bash
-   # Router (authPriv)
-   snmpget -v3 -l authPriv -u netops_snmp -a SHA -A <AUTH_PASS> -x AES -X <PRIV_PASS> 10.10.255.1 1.3.6.1.2.1.1.5.0
-
-   # Switch (authNoPriv)
-   snmpget -v3 -l authNoPriv -u netops_snmp -a SHA -A <AUTH_PASS> 10.10.99.4 1.3.6.1.2.1.1.5.0
-   ```
+> **Note:** Device IPs, SSH credentials, and SNMP keys are pulled from a local `inventory.yaml` file that's excluded. See `inventory.example.yaml` for the format that was followed
