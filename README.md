@@ -1,6 +1,6 @@
 # Cisco Lab Network Automation
 
-Python and Netmiko scripts to automate config backups, health checks, and Syslog/SNMPv3 deployment across a 5-node Cisco Modeling Labs (CML) topology
+Python and Netmiko scripts for backing up configs, verifying interface and OSPF states, and setting up Syslog and SNMPv3 across a 5-device Cisco lab
 
 ## Topology
 
